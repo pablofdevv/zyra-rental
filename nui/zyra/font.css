@@ -1,0 +1,20 @@
+@font-face {
+  font-family: 'Evogria';
+  src: url('Evogria.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Evogria';
+  src: url('Evogria_italic.otf') format('opentype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Evogria Italic';
+  src: url('Evogria_italic.otf') format('opentype');
+  font-weight: 700;
+  font-style: italic;
+}

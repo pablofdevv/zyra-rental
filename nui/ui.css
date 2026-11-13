@@ -1,0 +1,646 @@
+@import url('zyra/font.css');
+
+:root {
+    --glass-bg: linear-gradient(135deg, rgba(22, 26, 32, 0.95), rgba(14, 16, 20, 0.92));
+    --glass-card: linear-gradient(135deg, rgba(30, 36, 44, 0.9), rgba(18, 22, 28, 0.85));
+    --glass-card-hover: linear-gradient(135deg, rgba(42, 50, 62, 0.95), rgba(26, 32, 40, 0.9));
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-border-hover: rgba(255, 255, 255, 0.5);
+    --glass-reflection: rgba(255, 255, 255, 0.3);
+    --accent-white: #ffffff;
+    --accent-glow: rgba(255, 255, 255, 0.5);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    user-select: none;
+}
+
+*:not(i):not(.fa):not(.fas):not(.far):not(.fal):not(.fab):not(.fa-solid):not(.fa-regular):not(.fa-brands) {
+    font-family: 'Evogria Italic', 'Evogria', sans-serif !important;
+    font-weight: bold !important;
+    font-style: italic !important;
+}
+
+i[class*="fa-"],
+.fa, .fas, .far, .fal, .fab, .fa-solid, .fa-regular, .fa-brands {
+    font-family: "Font Awesome 6 Free" !important;
+    font-style: normal !important;
+    font-weight: 900 !important;
+}
+
+.fab, .fa-brands {
+    font-family: "Font Awesome 6 Brands" !important;
+}
+
+html, body, .asccochi-body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* 3D Interaction Hint */
+#asccochi-interact-container {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    will-change: top, left;
+    background: transparent !important;
+}
+
+.asccochi-interact-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent !important;
+}
+
+.asccochi-key-box {
+    background: rgba(18, 22, 28, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3), 0 2px 6px rgba(0, 0, 0, 0.4);
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    animation: asccochiPopIn 0.18s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.asccochi-key-box span {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.5px;
+}
+
+.asccochi-text-box {
+    background: rgba(18, 22, 28, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3), 0 2px 6px rgba(0, 0, 0, 0.4);
+    height: 34px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    animation: asccochiSlideIn 0.18s ease-out forwards;
+}
+
+.asccochi-interact-title {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+/* Main Container & Liquid Glass Frame */
+#asccochi-main-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding-top: 50px;
+    padding-right: 50px;
+    background: transparent !important;
+}
+
+.asccochi-wrapper {
+    width: 840px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    transform: translateX(120%) scale(0.95);
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+}
+
+#asccochi-main-container.active .asccochi-wrapper {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+}
+
+/* Liquid Glass Top Bar */
+.asccochi-top-bar {
+    width: 100%;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.6), 
+        inset 0 1px 1px 0 var(--glass-reflection),
+        0 0 25px rgba(255, 255, 255, 0.05);
+    border-radius: 14px;
+    padding: 18px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Specular Reflection Gleam */
+.asccochi-top-bar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+        90deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.03) 45%, 
+        rgba(255, 255, 255, 0.1) 50%, 
+        rgba(255, 255, 255, 0.03) 55%, 
+        transparent 100%
+    );
+    transform: rotate(25deg);
+    pointer-events: none;
+}
+
+.asccochi-title-section {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.asccochi-icon-badge {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+    border: 1px solid var(--accent-glow);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.25), inset 0 1px 1px var(--glass-reflection);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+.asccochi-key-icon {
+    color: var(--accent-white);
+    font-size: 20px;
+    transform: rotate(-45deg);
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
+}
+
+.asccochi-title-text {
+    display: flex;
+    flex-direction: column;
+}
+
+#asccochi-rental-name {
+    color: var(--text-primary);
+    font-family: 'Evogria Italic', 'Evogria', sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.asccochi-sub-text {
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+}
+
+.asccochi-search-section {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.asccochi-duration-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 6px 14px;
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+}
+
+.asccochi-duration-badge i {
+    color: var(--accent-white);
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7));
+}
+
+.asccochi-search-input-wrapper {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3), 0 2px 10px rgba(0, 0, 0, 0.2);
+    padding: 9px 18px;
+    gap: 12px;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.asccochi-search-input-wrapper:focus-within {
+    border-color: var(--accent-white);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4), 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.asccochi-search-input-wrapper input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 12px;
+    width: 160px;
+    font-weight: 700;
+}
+
+.asccochi-search-input-wrapper input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.asccochi-search-icon {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* Content Area */
+.asccochi-content-area {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.asccochi-categories {
+    display: flex;
+    gap: 10px;
+    min-height: 38px;
+}
+
+/* Liquid Glass Tabs */
+.asccochi-tab {
+    background: var(--glass-card);
+    color: var(--text-secondary);
+    padding: 0 24px;
+    font-size: 12px;
+    cursor: pointer;
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 1px var(--glass-reflection), 0 4px 15px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.asccochi-tab:hover {
+    color: #ffffff;
+    background: var(--glass-card-hover);
+    border-color: rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.asccochi-tab.active {
+    color: #000000;
+    background: linear-gradient(135deg, #ffffff, #e0e0e0);
+    border: 1px solid #ffffff;
+    box-shadow: 
+        0 0 25px rgba(255, 255, 255, 0.5), 
+        inset 0 1px 2px rgba(255, 255, 255, 1),
+        0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Grid Scroll Container */
+.asccochi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    align-content: start;
+    height: 490px;
+    max-height: 490px;
+    overflow-y: auto;
+    padding-right: 8px;
+    padding-bottom: 8px;
+}
+
+.asccochi-grid::-webkit-scrollbar {
+    width: 5px;
+}
+
+.asccochi-grid::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 4px;
+}
+
+.asccochi-grid::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.2));
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* Liquid Glass Cards */
+.asccochi-card {
+    background: var(--glass-card);
+    border: 1px solid var(--glass-border);
+    box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.4), 
+        inset 0 1px 1px 0 var(--glass-reflection);
+    border-radius: 12px;
+    padding: 0 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 118px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.asccochi-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.08), 
+        transparent
+    );
+    transform: skewX(-25deg);
+    transition: left 0.6s ease;
+}
+
+.asccochi-card:hover::after {
+    left: 140%;
+}
+
+.asccochi-card:hover {
+    background: var(--glass-card-hover);
+    border-color: var(--glass-border-hover);
+    transform: translateY(-3px) scale(1.005);
+    box-shadow: 
+        0 14px 35px rgba(0, 0, 0, 0.5), 
+        0 0 25px rgba(255, 255, 255, 0.2),
+        inset 0 1px 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.asccochi-left-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 100%;
+}
+
+.asccochi-img-container {
+    width: 95px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.asccochi-img {
+    width: 130%;
+    height: 130%;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.6));
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.asccochi-card:hover .asccochi-img {
+    transform: scale(1.08) translateY(-2px);
+}
+
+.asccochi-meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.asccochi-name {
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.asccochi-brand {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+}
+
+.asccochi-right-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 12px;
+    height: 100%;
+}
+
+.asccochi-price-tag {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 3px 10px;
+    border: 1px solid var(--glass-border);
+    border-radius: 6px;
+}
+
+.asccochi-currency {
+    color: var(--accent-white);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.asccochi-amount {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Liquid Rent Button */
+.asccochi-btn {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 9px 28px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.3), 
+        inset 0 1px 1px rgba(255, 255, 255, 0.4),
+        0 0 12px rgba(255, 255, 255, 0.15);
+}
+
+.asccochi-btn:hover {
+    background: linear-gradient(135deg, #ffffff, #d8d8d8);
+    border: 1px solid #ffffff;
+    color: #000000;
+    box-shadow: 
+        0 0 20px rgba(255, 255, 255, 0.7), 
+        0 6px 20px rgba(0, 0, 0, 0.4),
+        inset 0 1px 2px rgba(255, 255, 255, 1);
+    transform: scale(1.04);
+}
+
+/* Animations */
+@keyframes asccochiPopIn {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes asccochiSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Floating Active Rental Timer & Cancel HUD */
+#asccochi-timer-hud {
+    position: fixed;
+    top: 40px;
+    right: 40px;
+    z-index: 9999;
+    pointer-events: none;
+    background: transparent !important;
+}
+
+.asccochi-timer-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    background: transparent !important;
+}
+
+.asccochi-timer-badge {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.5), 
+        inset 0 1px 1px 0 var(--glass-reflection),
+        0 0 20px rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    animation: asccochiSlideIn 0.3s ease-out forwards;
+}
+
+.asccochi-timer-icon {
+    color: var(--accent-white);
+    font-size: 22px;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+    animation: pulseIcon 2s infinite ease-in-out;
+}
+
+@keyframes pulseIcon {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.1); opacity: 1; filter: drop-shadow(0 0 12px rgba(255, 255, 255, 1)); }
+}
+
+.asccochi-timer-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.asccochi-timer-title {
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.asccochi-timer-clock {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+.asccochi-cancel-prompt {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 8px;
+    animation: asccochiPopIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.asccochi-cancel-key {
+    background: #ffffff;
+    color: #000000;
+    font-weight: 800;
+    font-size: 13px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.asccochi-cancel-text {
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}

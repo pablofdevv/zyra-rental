@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zyra Development</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="ui.css">
+</head>
+<body class="asccochi-body">
+
+    <div id="asccochi-interact-container" style="display: none;">
+        <div class="asccochi-interact-wrapper">
+            <div class="asccochi-key-box" id="asccochi-key-el" style="display: none;">
+                <span>E</span>
+            </div>
+            <div class="asccochi-text-box" id="asccochi-text-el" style="display: none;">
+                <span class="asccochi-interact-title">VER ALQUILER</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Rental Countdown & Garage Cancel HUD -->
+    <div id="asccochi-timer-hud" style="display: none;">
+        <div class="asccochi-timer-wrapper">
+            <div class="asccochi-timer-badge">
+                <i class="fa-solid fa-stopwatch asccochi-timer-icon"></i>
+                <div class="asccochi-timer-info">
+                    <span class="asccochi-timer-title" id="asccochi-hud-veh-name">SANCHEZ</span>
+                    <span class="asccochi-timer-clock" id="asccochi-hud-clock">05:00</span>
+                </div>
+            </div>
+            <div class="asccochi-cancel-prompt" id="asccochi-cancel-prompt" style="display: none;">
+                <div class="asccochi-cancel-key">E</div>
+                <span class="asccochi-cancel-text">ANULAR ALQUILER</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="asccochi-main-container" style="display: none;">
+        <div class="asccochi-wrapper">
+            <div class="asccochi-top-bar">
+                <div class="asccochi-title-section">
+                    <div class="asccochi-icon-badge">
+                        <i class="fa-solid fa-key asccochi-key-icon"></i>
+                    </div>
+                    <div class="asccochi-title-text">
+                        <span id="asccochi-rental-name">ALQUILER DE VEHÍCULOS</span>
+                        <span class="asccochi-sub-text">ZYRA DEVELOPMENT</span>
+                    </div>
+                </div>
+                <div class="asccochi-search-section">
+                    <div class="asccochi-duration-badge">
+                        <i class="fa-regular fa-clock"></i>
+                        <span>ALQUILER 24H</span>
+                    </div>
+                    <div class="asccochi-search-input-wrapper">
+                        <input type="text" id="asccochi-search" placeholder="BUSCAR VEHÍCULO...">
+                        <i class="fa-solid fa-magnifying-glass asccochi-search-icon"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="asccochi-content-area">
+                <div class="asccochi-categories" id="asccochi-tabs-holder"></div>
+                <div class="asccochi-grid" id="asccochi-vehicles-holder"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="zyra/jquery.min.js"></script>
+    <script src="ui.js"></script>
+</body>
+</html>
